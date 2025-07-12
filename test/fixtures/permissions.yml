@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  resource: MyString
+  description: MyString
+  action: MyString
+
+two:
+  resource: MyString
+  description: MyString
+  action: MyString

@@ -1,0 +1,61 @@
+<!-- app/views/dashboard/index.html.erb -->
+<div class="container mx-auto mt-10 px-4">
+  <h1 class="text-3xl font-bold text-gray-800 mb-6">Dashboard</h1>
+
+  <!-- Section: Organization Details -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+    <!-- Organization Name -->
+    <div class="bg-white shadow rounded p-6">
+      <h2 class="text-xl font-semibold text-gray-700">Organization</h2>
+      <p class="text-gray-600 mt-2"><%= @organization&.name || "N/A" %></p>
+    </div>
+
+    <!-- User Role -->
+    <div class="bg-white shadow rounded p-6">
+      <h2 class="text-xl font-semibold text-gray-700">Your Role</h2>
+      <p class="text-gray-600 mt-2"><%= @role&.name || "N/A" %></p>
+    </div>
+
+    <!-- Total Members -->
+    <div class="bg-white shadow rounded p-6">
+      <h2 class="text-xl font-semibold text-gray-700">Total Members</h2>
+      <p class="text-gray-600 mt-2"><%= @users_count || 0 %></p>
+    </div>
+
+    <!-- Minor Members -->
+    <div class="bg-white shadow rounded p-6">
+      <h2 class="text-xl font-semibold text-gray-700">Minors (Under 13)</h2>
+      <p class="text-gray-600 mt-2"><%= @minors_count || 0 %></p>
+    </div>
+
+    <!-- Org Participation Rule -->
+    <div class="bg-white shadow rounded p-6">
+      <h2 class="text-xl font-semibold text-gray-700">Allowed Age Range</h2>
+      <% if @participation_rule %>
+        <p class="text-gray-600 mt-2">From <%= @participation_rule.min_age %> to <%= @participation_rule.max_age %> years</p>
+        <p class="text-gray-500 text-sm mt-1">Content Filter: <%= @participation_rule.content_filter || "None" %></p>
+      <% else %>
+        <p class="text-red-600 mt-2">No participation rule defined</p>
+      <% end %>
+    </div>
+
+    <!-- Membership Verification Status -->
+    <div class="bg-white shadow rounded p-6">
+      <h2 class="text-xl font-semibold text-gray-700">Membership Status</h2>
+      <p class="text-gray-600 mt-2">
+        <%= @membership ? "Verified as #{@membership.role.name}" : "Not a member of any organization" %>
+      </p>
+    </div>
+  </div>
+
+  <!-- Section: Reporting -->
+  <div class="bg-white shadow rounded p-6 mt-6">
+    <h2 class="text-xl font-semibold text-gray-700 mb-4">Analytics Summary</h2>
+    <ul class="list-disc list-inside text-gray-600">
+      <li>Total Members: <%= @users_count || 0 %></li>
+      <li>Minors (under 13): <%= @minors_count || 0 %></li>
+      <li>Consent Required: <%= @consents_required || 0 %></li>
+      <li>Verified Consents: <%= @verified_consents || 0 %></li>
+    </ul>
+  </div>
+</div>
